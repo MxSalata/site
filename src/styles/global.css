@@ -1918,11 +1918,16 @@ main.kb { width: 100%; padding-bottom: 3rem; }
     max-width: 46rem;
   }
 
+  /* Newspaper columns: items run down the first column, then the second, so neither column has holes. */
   .prose > :is(ul, ol),
   .prose > .sect > :is(ul, ol) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    columns: 2;
     column-gap: 2.5rem;
+  }
+
+  .prose > :is(ul, ol) > li,
+  .prose > .sect > :is(ul, ol) > li {
+    break-inside: avoid;
   }
 
   .prose figure {
@@ -1949,7 +1954,7 @@ main.kb { width: 100%; padding-bottom: 3rem; }
   }
 
   .prose:not(:has(figure)) > .sect > :is(ul, ol) {
-    display: block;
+    columns: auto;
   }
 
   .prose:not(:has(figure)) > .sect > :first-child {
