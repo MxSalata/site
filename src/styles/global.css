@@ -2061,6 +2061,10 @@ main.project-page {
   margin: 0;
   font-size: 1.0625rem;
 }
+/* The tint and the bar already mark the lead out, so a whole paragraph of bold steps down to semibold. */
+.lead-box strong {
+  font-weight: 600;
+}
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
