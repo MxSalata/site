@@ -524,12 +524,20 @@ pre {
   color: var(--award);
   background: var(--award-soft);
   box-shadow: inset 0 0 0 1px var(--award-edge);
+  /* A long result wraps inside the card on a narrow phone, or at a larger text size, instead of pushing the page
+     sideways. On one line it is the same pill as before: the radius is half that line's height, so a second line makes
+     a rounded box rather than a lozenge, and the medal stays beside the first line. */
+  max-width: 100%;
+  white-space: normal;
+  align-items: flex-start;
+  border-radius: 0.8rem;
 }
 
 .badge.award .icon {
   width: 1.05em;
   height: 1.05em;
   flex: none;
+  margin-top: 0.225em;
 }
 
 .kicker {
