@@ -855,6 +855,16 @@ pre {
   margin-bottom: 0;
 }
 
+/* Where the text is wrapped in sections (About, How this website is built), the first and last things sit inside one:
+   they lose their outer margin too, so the card's padding is the same on all four sides. */
+.prose > .sect:first-child > :first-child {
+  margin-top: 0;
+}
+
+.prose > .sect:last-child > :last-child {
+  margin-bottom: 0;
+}
+
 .prose h2 {
   font-size: 1.4rem;
   margin: 2.25rem 0 0.75rem;
