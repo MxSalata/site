@@ -1018,12 +1018,19 @@ th {
   margin: 0;
 }
 
-/* Phones: footer links at least 24 px tall, so each is easy to tap. */
-@media (max-width: 52rem) {
-  .site-footer a {
-    display: inline-block;
-    padding-block: 0.2rem;
-  }
+/* Footer links at least 24 px tall at every width, so each is easy to tap or click. */
+.site-footer a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+
+/* A link on a line of its own is a target, not part of a sentence: as an inline-block it is as tall as its line
+   (24 px or more) rather than as tall as its letters. */
+.delivery p a,
+.who .links a,
+.contact a,
+.all-link a {
+  display: inline-block;
 }
 
 @media (max-width: 52rem) {
