@@ -43,6 +43,9 @@
   --focus: light-dark(#0e7299, #45acd1);
   --ok: light-dark(#257835, #69db7c);
   --ok-soft: light-dark(#e6f4ea, rgb(105 219 124 / 12%));
+  /* A case that stops for a person: amber, 3:1 or more on a card. Light and Pastel take Aperture's amber; Dark's is a
+     step more orange than Aperture's yellow, which would sit too close to the award gold. */
+  --warn: light-dark(#a35400, #e8a33d);
   /* Contest results: a warm gold, so an award doesn't read as a status. Text 6:1 or more on its own background. */
   --award: light-dark(#7a5000, #f2c86b);
   --award-soft: light-dark(#fcf1d4, rgb(242 200 107 / 13%));
@@ -88,6 +91,7 @@
   --focus: #6050b3;
   --ok: #257835;
   --ok-soft: #dff2e6;
+  --warn: #a35400;
   --award: #77500a;
   --award-soft: #fcefd2;
   --award-edge: #e8cd8c;
@@ -2096,18 +2100,28 @@ main.project-page {
   gap: 0.75rem;
   margin: 1rem 0 0.5rem;
 }
+/* The coloured bar is drawn inside the card's edge, as on the Knowledge hub, so it follows the rounded corners
+   instead of tapering into them; the extra top padding keeps the text where a 4px border put it. */
 .outcome {
+  --bar: var(--ok);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--ok);
   border-radius: 8px;
   background: var(--raised);
-  padding: 0.7rem 0.9rem;
+  box-shadow: inset 0 4px 0 var(--bar);
+  padding: calc(0.7rem + 3px) 0.9rem 0.7rem;
 }
 .outcome.close {
-  border-top-color: var(--accent);
+  --bar: var(--focus);
 }
 .outcome.stop {
-  border-top-color: var(--award);
+  --bar: var(--warn);
+}
+/* Forced colours drop the shadow that draws the bar: a thicker top edge stands in for it. */
+@media (forced-colors: active) {
+  .outcome {
+    border-top-width: 4px;
+    padding-top: 0.7rem;
+  }
 }
 .outcome strong {
   display: block;
