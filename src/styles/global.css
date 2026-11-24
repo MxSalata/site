@@ -1923,45 +1923,39 @@ main.kb { width: 100%; padding-bottom: 3rem; }
   .s-off .gm-dot { background: Canvas; border-color: CanvasText; }
 }
 
-/* Text pages on wide screens: the cards resize with the window, as Knowledge does. The card
-   takes the page's width, and what's inside uses it while lines stay a readable length: paragraphs keep 46rem; lists
-   go into two columns; pictures grow to the card's width. On a page with no pictures (About, How this site is built),
-   the sections (a heading and what follows it, each in <section class="sect"> in the page's source) sit two side by
-   side. Measured
-   on the card, so a narrow window keeps the single column. */
+/* Text pages on wide screens: the cards resize with the window, as Knowledge does. The card takes the page's width,
+   and the text keeps one reading axis inside it: a 46rem column in the middle of the card, lists included, so every
+   line starts and ends at the same two edges. Only pictures step outside the column, the same distance each side, to
+   the card's width. On a page with no pictures (About, How this site is built), the sections (a heading and what
+   follows it, each in <section class="sect"> in the page's source) sit two side by side once the card has room for two
+   columns. Measured on the card, so a narrow window keeps the single column at the card's left edge. */
 .paper:has(> .prose) {
   container: paper / inline-size;
 }
 
+/* Articles only (<article class="paper">): a game's card on the Games page keeps its text under its tab, at the left. */
 @container paper (min-width: 60rem) {
-  .prose {
-    max-width: none;
+  article.paper > .prose {
+    margin-inline: auto;
   }
 
-  .prose > :not(.sect, figure, ul, ol),
-  .prose > .sect > :not(figure, ul, ol) {
-    max-width: 46rem;
+  /* 100cqw is the card's inner width: the picture is that wide (100rem at most) and centred on the column. A diagram's
+     scrolling box (.diagram) widens as a whole, so its focus ring still goes round the picture. */
+  article.paper .prose :is(figure, .diagram) {
+    width: min(100cqw, 100rem);
+    margin-inline: calc((100% - min(100cqw, 100rem)) / 2);
   }
 
-  /* Newspaper columns: items run down the first column, then the second, so neither column has holes. */
-  .prose > :is(ul, ol),
-  .prose > .sect > :is(ul, ol) {
-    columns: 2;
-    column-gap: 2.5rem;
-  }
-
-  .prose > :is(ul, ol) > li,
-  .prose > .sect > :is(ul, ol) > li {
-    break-inside: avoid;
-  }
-
-  .prose figure {
-    max-width: 100rem;
+  article.paper .prose .diagram figure {
+    width: auto;
+    margin-inline: 0;
   }
 }
 
 @container paper (min-width: 72rem) {
   .prose:not(:has(figure)):has(> .sect) {
+    max-width: none;
+    margin-inline: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.25rem 3.5rem;
@@ -1976,10 +1970,6 @@ main.kb { width: 100%; padding-bottom: 3rem; }
   /* Inside a half-width section, text and lists take the section's width, in one column. */
   .prose:not(:has(figure)) > .sect > * {
     max-width: none;
-  }
-
-  .prose:not(:has(figure)) > .sect > :is(ul, ol) {
-    columns: auto;
   }
 
   .prose:not(:has(figure)) > .sect > :first-child {
