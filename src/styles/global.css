@@ -573,6 +573,8 @@ pre {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-text);
+  /* When it wraps on a phone, two even lines rather than one word left alone on the second. */
+  text-wrap: balance;
 }
 
 .hero h1 {
@@ -1514,7 +1516,8 @@ main.kb { width: 100%; padding-bottom: 3rem; }
 .kb-names li:not(:last-child)::after {
   content: "\2022";
   content: "\2022" / "";
-  display: inline-block; width: 0; text-indent: .6em; white-space: nowrap;
+  /* The indent puts the dot half-way between two names: measured, its ink is centred in the gap at .32em. */
+  display: inline-block; width: 0; text-indent: .32em; white-space: nowrap;
   font-size: .8em; font-weight: 400; color: var(--control);
 }
 
