@@ -1,0 +1,110 @@
+---
+title: Contrast
+summary: A one-screen board for a warehouse manager, built on InterSystems Supply Chain Orchestrator. Before anyone decides, it counts a late delivery one pack at a time, to show which orders it makes ready and which ready orders it would leave short.
+seoTitle: 'Contrast: which orders can we pack today? Built on Supply Chain Orchestrator'
+ogImage: /images/contrast/og.png
+date: 2026-12-20
+tags: [InterSystems Supply Chain Orchestrator, InterSystems IRIS, Embedded Python, React, IRIS Interoperability]
+featured: true
+cover: { src: /images/contrast/board.webp, alt: "Contrast's board on the contest's Friday: 94 of 97 orders due now are ready to pack and 3 are short, with the advice to ask the dock about today's 117 packs of candy canes", themed: true }
+contest: { name: 'InterSystems Programming Contest: Holiday Rush Supply Chain', href: 'https://openexchange.intersystems.com/contest/50' }
+links:
+  - { label: Try the online demo, href: 'https://contrast.mxsalata.com/contrast/' }
+  - { label: Source on GitHub, href: 'https://github.com/MxSalata/contrast' }
+  - { label: Open Exchange, href: 'https://openexchange.intersystems.com/package/Contrast' }
+  - { label: For judges, the route, href: 'https://github.com/MxSalata/contrast/blob/main/docs/JUDGES.md' }
+---
+
+import Shot from '../../components/Shot.astro';
+
+<div class="lead-box">
+
+**Contrast answers the question a warehouse morning starts with: which orders can we pack today, and will a delivery stop
+us packing others? It is my entry to InterSystems' Holiday Rush contest, built on Supply Chain Orchestrator for a holiday
+gift basket distributor.**
+
+</div>
+
+<dl class="facts">
+  <div><dt>Release</dt><dd>0.2.0, open source (MIT)</dd></div>
+  <div><dt>Contest</dt><dd>Entered in InterSystems Programming Contest 50; voting runs from 21 to 27 December 2026</dd></div>
+  <div><dt>Runs on</dt><dd>A package in the same IRIS instance as Supply Chain Orchestrator; no class of the product is changed</dd></div>
+  <div><dt>Ranks options</dt><dd>By rules, with no language model unless you add your own key</dd></div>
+</dl>
+
+<figure>
+  <Shot src="/images/contrast/board.webp" alt="Contrast's board on the snapshot of Friday 11 December 2026. The first card reads: Due now: 94 of 97 orders ready to pack, 3 short. Under it, ask the dock about today's 117 packs of candy canes, which clear all 3 orders due now, and the cost of the late 440 packs: 104 orders freed, 9 ready orders lost. Below, the due boxes, the order queue with the point where candy canes run out, and the contest tasks on the right." width="1280" height="800" />
+  <figcaption>The board on the contest's Friday, in the theme you picked for this site.</figcaption>
+</figure>
+
+## The problem
+
+On the contest's data for Friday 11 December, 94 of the 97 orders due now are ready to pack and 3 are short of candy
+canes. Two deliveries of candy canes could fix that. The obvious one is the late shipment of 440 packs: received, it
+makes 104 more orders ready. But it also leaves 9 orders that are ready on today's shelf short of gingerbread cookies,
+because orders earlier in the queue, made ready by the candy canes, take the cookies first.
+
+The 117 packs expected today make 56 orders ready, the 3 due now among them, and leave no ready order short. Counted one
+pack at a time, the first 119 of the late 440 cost no ready order; the 120th costs one.
+
+<figure>
+  <Shot src="/images/contrast/two-shipments.webp" alt="Two shipments of candy canes, each received alone, for the 3 orders due today that are short: the 117 packs expected today would make 56 more orders ready and no ready order would become short, while the 440 packs that are 2 days late would make 104 more ready and 9 ready orders would become short of gingerbread cookies." width="2200" height="1248" />
+  <figcaption>Each delivery received alone: the orders it frees, and the ready orders it costs.</figcaption>
+</figure>
+
+<details class="story">
+<summary>Why I built it this way</summary>
+
+In my day-to-day I solve problems and try to make users' lives easier, so I looked for the problem the contest's four
+tasks were asking me to solve. They shared one question, "which orders can we pack today?", and that decided what
+belonged on the board and what needed an explanation.
+
+A fix can be right for the record you are looking at and still cost another one. In my integration work, correcting one
+patient's history once meant resending two bed transfers, and the first transfer moved out the patient already in that
+bed, because the receiving system applies messages in the order they arrive. The contest's Friday has a fix with the same
+shape, so I wanted the board to show that cost beside the orders a fix makes ready.
+
+</details>
+
+## What it does
+
+- **See the shortage** compares both deliveries before either is recorded: the orders made ready, and the ready orders
+  left short.
+- **Compare 119 and 120 packs** shows where the late delivery starts to cost a ready order.
+- **Why not?** shows each ingredient at an order's turn in the queue, and what moving it to the front would cost.
+- **Try both deliveries in Supply Chain Orchestrator** runs the product's own Scenario Analysis, each delivery in a
+  snapshot of its own; it finds the same 9 orders left short.
+- **See Monday** shows what waiting a working day costs, with nothing received and nothing recorded.
+- **Decide**, on your own start, completes the product's Workflow task, and a release reserves stock on its lots, once
+  and only after its own approval.
+- **The four contest tasks** each have a row on the board: late deliveries by supplier, the next lot to use, humidity
+  alerts and a dashboard.
+
+## How it uses Supply Chain Orchestrator
+
+Contrast uses the product's Issue Management, analysis framework, Workflow, Business KPIs, Analytics Cube and data model.
+It adds two custom fields, its KPI definitions and its own items to the product's production; it reads the product's
+tables by SQL, and only its own product classes call the product's REST API. The allocation runs in Embedded Python, in
+queue order, and the board is React in the browser.
+
+<figure>
+  <Shot src="/images/contrast/architecture.webp" alt="Where the parts sit: the board in the browser reaches a web gateway, the only published port; behind it the IRIS container, built on the Supply Chain Orchestrator community image with the contest's files, holds Contrast's REST API and its parts beside the product's own, and a weather container replays recorded humidity." width="2200" height="1752" />
+  <figcaption>Where the parts sit: three containers, and Contrast inside the product's own instance.</figcaption>
+</figure>
+
+## Try it
+
+- **The online demo** needs no sign-in: each visitor gets a practice workspace, and every page of the route fits a phone.
+  Press **Take the tour** and it walks the seven steps on the page; nothing you press reaches a real warehouse.
+- **To run it yourself**, clone the repository and start it with `docker compose up -d --wait`; it installs into an
+  existing Supply Chain Orchestrator instance with IPM too.
+- **Two articles** on the Developer Community go deeper:
+  [the round trip through issues, analysis and workflow tasks in the product](https://community.intersystems.com/post/issues-analysis-and-workflow-tasks-supply-chain-orchestrator-round-trip-and-traps-it)
+  and [the 120th pack, where a late delivery starts to cost the orders already ready](https://community.intersystems.com/post/120th-pack-where-late-delivery-starts-cost-orders-already-ready).
+
+## Limits, plainly
+
+Ready means an order can take every ingredient it needs, at its turn in the queue, from lots that may still ship; it is
+not a capacity or delivery promise. The board plans the supplied Friday snapshot whatever today's date is, a shipment
+counts as stock only once it is received, and Contrast releases whole orders only.
+[Every limit](https://github.com/MxSalata/contrast#limits) is in the repository.

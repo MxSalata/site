@@ -8,6 +8,8 @@ import { SITE, projectOrder, bookingHref } from '../lib/site';
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(projectOrder);
 const featured = projects.filter((p) => p.data.featured);
 const shown = featured.length ? featured : projects.slice(0, 3);
+// The project tiles fill rows of two. With an odd number, Knowledge completes the last row and Reviews takes a full-width band.
+const odd = shown.length % 2 === 1;
 const reviews = (await getCollection('reviews', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
@@ -44,14 +46,14 @@ const reviews = (await getCollection('reviews', ({ data }) => !data.draft)).sort
 
   <ul class="bento">
     {shown.map((p, i) => <ProjectTile project={p} span={3} tint={i % 2 ? 'b' : 'c'} />)}
-    <li class={`tile tint-c ${reviews.length ? 'span-3' : 'span-6 band'}`}>
+    <li class={`tile tint-c ${reviews.length || odd ? 'span-3' : 'span-6 band'}`}>
       <div class="glyph"><Icon name="book" /></div>
       <h2><a href="/knowledge/">Knowledge</a></h2>
       <p>The standards, platforms and NHS services I work with, and the notes behind the projects.</p>
     </li>
     {
       reviews.length > 0 && (
-        <li class="tile tint-a span-3">
+        <li class={`tile tint-a ${odd ? 'span-6 band' : 'span-3'}`}>
           <div class="glyph"><Icon name="star" /></div>
           <h2><a href="/reviews/">Reviews</a></h2>
           <p>Latest: {reviews[0].data.title}</p>
