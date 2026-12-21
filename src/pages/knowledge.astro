@@ -214,7 +214,7 @@ const summary = legend.map((l) => `${l.items.length} ${l.label}`).join(', ').rep
     posts.length > 0 && (
       <section>
         <h2 class="section-title">Articles</h2>
-        <p><a href="/writing/">All writing <span aria-hidden="true">→</span></a></p>
+        <p class="all-link"><a href="/writing/">All writing <span aria-hidden="true">→</span></a></p>
         <ul class="bento">
           {posts.map((w, i) => (
             <li class={`tile tint-${tints[i % 3]} span-3`}>

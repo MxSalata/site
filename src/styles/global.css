@@ -43,6 +43,9 @@
   --focus: light-dark(#0e7299, #45acd1);
   --ok: light-dark(#257835, #69db7c);
   --ok-soft: light-dark(#e6f4ea, rgb(105 219 124 / 12%));
+  /* A case that stops for a person: amber, 3:1 or more on a card. Light and Pastel take Aperture's amber; Dark's is a
+     step more orange than Aperture's yellow, which would sit too close to the award gold. */
+  --warn: light-dark(#a35400, #e8a33d);
   /* Contest results: a warm gold, so an award doesn't read as a status. Text 6:1 or more on its own background. */
   --award: light-dark(#7a5000, #f2c86b);
   --award-soft: light-dark(#fcf1d4, rgb(242 200 107 / 13%));
@@ -88,6 +91,7 @@
   --focus: #6050b3;
   --ok: #257835;
   --ok-soft: #dff2e6;
+  --warn: #a35400;
   --award: #77500a;
   --award-soft: #fcefd2;
   --award-edge: #e8cd8c;
@@ -520,12 +524,20 @@ pre {
   color: var(--award);
   background: var(--award-soft);
   box-shadow: inset 0 0 0 1px var(--award-edge);
+  /* A long result wraps inside the card on a narrow phone, or at a larger text size, instead of pushing the page
+     sideways. On one line it is the same pill as before: the radius is half that line's height, so a second line makes
+     a rounded box rather than a lozenge, and the medal stays beside the first line. */
+  max-width: 100%;
+  white-space: normal;
+  align-items: flex-start;
+  border-radius: 0.8rem;
 }
 
 .badge.award .icon {
   width: 1.05em;
   height: 1.05em;
   flex: none;
+  margin-top: 0.225em;
 }
 
 .kicker {
@@ -569,6 +581,8 @@ pre {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-text);
+  /* When it wraps on a phone, two even lines rather than one word left alone on the second. */
+  text-wrap: balance;
 }
 
 .hero h1 {
@@ -855,6 +869,16 @@ pre {
   margin-bottom: 0;
 }
 
+/* Where the text is wrapped in sections (About, How this website is built), the first and last things sit inside one:
+   they lose their outer margin too, so the card's padding is the same on all four sides. */
+.prose > .sect:first-child > :first-child {
+  margin-top: 0;
+}
+
+.prose > .sect:last-child > :last-child {
+  margin-bottom: 0;
+}
+
 .prose h2 {
   font-size: 1.4rem;
   margin: 2.25rem 0 0.75rem;
@@ -994,12 +1018,19 @@ th {
   margin: 0;
 }
 
-/* Phones: footer links at least 24 px tall, so each is easy to tap. */
-@media (max-width: 52rem) {
-  .site-footer a {
-    display: inline-block;
-    padding-block: 0.2rem;
-  }
+/* Footer links at least 24 px tall at every width, so each is easy to tap or click. */
+.site-footer a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+
+/* A link on a line of its own is a target, not part of a sentence: as an inline-block it is as tall as its line
+   (24 px or more) rather than as tall as its letters. */
+.delivery p a,
+.who .links a,
+.contact a,
+.all-link a {
+  display: inline-block;
 }
 
 @media (max-width: 52rem) {
@@ -1500,7 +1531,8 @@ main.kb { width: 100%; padding-bottom: 3rem; }
 .kb-names li:not(:last-child)::after {
   content: "\2022";
   content: "\2022" / "";
-  display: inline-block; width: 0; text-indent: .6em; white-space: nowrap;
+  /* The indent puts the dot half-way between two names: measured, its ink is centred in the gap at .32em. */
+  display: inline-block; width: 0; text-indent: .32em; white-space: nowrap;
   font-size: .8em; font-weight: 400; color: var(--control);
 }
 
@@ -1898,40 +1930,39 @@ main.kb { width: 100%; padding-bottom: 3rem; }
   .s-off .gm-dot { background: Canvas; border-color: CanvasText; }
 }
 
-/* Text pages on wide screens: the cards resize with the window, as Knowledge does. The card
-   takes the page's width, and what's inside uses it while lines stay a readable length: paragraphs keep 46rem; lists
-   go into two columns; pictures grow to the card's width. On a page with no pictures (About, How this site is built),
-   the sections (a heading and what follows it, each in <section class="sect"> in the page's source) sit two side by
-   side. Measured
-   on the card, so a narrow window keeps the single column. */
+/* Text pages on wide screens: the cards resize with the window, as Knowledge does. The card takes the page's width,
+   and the text keeps one reading axis inside it: a 46rem column in the middle of the card, lists included, so every
+   line starts and ends at the same two edges. Only pictures step outside the column, the same distance each side, to
+   the card's width. On a page with no pictures (About, How this site is built), the sections (a heading and what
+   follows it, each in <section class="sect"> in the page's source) sit two side by side once the card has room for two
+   columns. Measured on the card, so a narrow window keeps the single column at the card's left edge. */
 .paper:has(> .prose) {
   container: paper / inline-size;
 }
 
+/* Articles only (<article class="paper">): a game's card on the Games page keeps its text under its tab, at the left. */
 @container paper (min-width: 60rem) {
-  .prose {
-    max-width: none;
+  article.paper > .prose {
+    margin-inline: auto;
   }
 
-  .prose > :not(.sect, figure, ul, ol),
-  .prose > .sect > :not(figure, ul, ol) {
-    max-width: 46rem;
+  /* 100cqw is the card's inner width: the picture is that wide (100rem at most) and centred on the column. A diagram's
+     scrolling box (.diagram) widens as a whole, so its focus ring still goes round the picture. */
+  article.paper .prose :is(figure, .diagram) {
+    width: min(100cqw, 100rem);
+    margin-inline: calc((100% - min(100cqw, 100rem)) / 2);
   }
 
-  .prose > :is(ul, ol),
-  .prose > .sect > :is(ul, ol) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 2.5rem;
-  }
-
-  .prose figure {
-    max-width: 100rem;
+  article.paper .prose .diagram figure {
+    width: auto;
+    margin-inline: 0;
   }
 }
 
 @container paper (min-width: 72rem) {
   .prose:not(:has(figure)):has(> .sect) {
+    max-width: none;
+    margin-inline: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2.25rem 3.5rem;
@@ -1946,10 +1977,6 @@ main.kb { width: 100%; padding-bottom: 3rem; }
   /* Inside a half-width section, text and lists take the section's width, in one column. */
   .prose:not(:has(figure)) > .sect > * {
     max-width: none;
-  }
-
-  .prose:not(:has(figure)) > .sect > :is(ul, ol) {
-    display: block;
   }
 
   .prose:not(:has(figure)) > .sect > :first-child {
@@ -2039,6 +2066,10 @@ main.project-page {
   margin: 0;
   font-size: 1.0625rem;
 }
+/* The tint and the bar already mark the lead out, so a whole paragraph of bold steps down to semibold. */
+.lead-box strong {
+  font-weight: 600;
+}
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2081,18 +2112,28 @@ main.project-page {
   gap: 0.75rem;
   margin: 1rem 0 0.5rem;
 }
+/* The coloured bar is drawn inside the card's edge, as on the Knowledge hub, so it follows the rounded corners
+   instead of tapering into them; the extra top padding keeps the text where a 4px border put it. */
 .outcome {
+  --bar: var(--ok);
   border: 1px solid var(--line);
-  border-top: 4px solid var(--ok);
   border-radius: 8px;
   background: var(--raised);
-  padding: 0.7rem 0.9rem;
+  box-shadow: inset 0 4px 0 var(--bar);
+  padding: calc(0.7rem + 3px) 0.9rem 0.7rem;
 }
 .outcome.close {
-  border-top-color: var(--accent);
+  --bar: var(--focus);
 }
 .outcome.stop {
-  border-top-color: var(--award);
+  --bar: var(--warn);
+}
+/* Forced colours drop the shadow that draws the bar: a thicker top edge stands in for it. */
+@media (forced-colors: active) {
+  .outcome {
+    border-top-width: 4px;
+    padding-top: 0.7rem;
+  }
 }
 .outcome strong {
   display: block;
