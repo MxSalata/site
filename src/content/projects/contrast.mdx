@@ -1,6 +1,6 @@
 ---
 title: Contrast
-summary: A one-screen board for a warehouse manager, built on InterSystems Supply Chain Orchestrator. Before anyone decides, it counts a late delivery one pack at a time, to show which orders it makes ready and which ready orders it would leave short.
+summary: A one-screen board for Sam, the warehouse manager, built on InterSystems Supply Chain Orchestrator. On a December morning it shows which orders to pack, what to ask the dock, and what a late delivery would cost, counted one pack at a time, before anyone decides.
 seoTitle: 'Contrast: which orders can we pack today? Built on Supply Chain Orchestrator'
 ogImage: /images/contrast/og.png
 date: 2026-12-20
@@ -10,8 +10,9 @@ cover: { src: /images/contrast/board.webp, alt: "Contrast's board on the contest
 contest: { name: 'InterSystems Programming Contest: Holiday Rush Supply Chain', href: 'https://openexchange.intersystems.com/contest/50' }
 links:
   - { label: Try the online demo, href: 'https://contrast.mxsalata.com/contrast/' }
+  - { label: Watch the film (4:15), href: 'https://youtu.be/N21g0hR8QCM' }
   - { label: Source on GitHub, href: 'https://github.com/MxSalata/contrast' }
-  - { label: Open Exchange, href: 'https://openexchange.intersystems.com/package/Contrast' }
+  - { label: Open Exchange, href: 'https://openexchange.intersystems.com/package/contrast' }
   - { label: For judges, the route, href: 'https://github.com/MxSalata/contrast/blob/main/docs/JUDGES.md' }
 ---
 
@@ -20,8 +21,8 @@ import Shot from '../../components/Shot.astro';
 <div class="lead-box">
 
 **Contrast answers the question a warehouse morning starts with: which orders can we pack today, and will a delivery stop
-us packing others? It is my entry to InterSystems' Holiday Rush contest, built on Supply Chain Orchestrator for a holiday
-gift basket distributor.**
+us packing others? It is my entry to InterSystems' Holiday Rush contest, built on Supply Chain Orchestrator for Sam, the
+warehouse manager of a holiday gift basket distributor.**
 
 </div>
 
@@ -45,7 +46,9 @@ makes 104 more orders ready. But it also leaves 9 orders that are ready on today
 because orders earlier in the queue, made ready by the candy canes, take the cookies first.
 
 The 117 packs expected today make 56 orders ready, the 3 due now among them, and leave no ready order short. Counted one
-pack at a time, the first 119 of the late 440 cost no ready order; the 120th costs one.
+pack at a time, the first 119 of the late 440 cost no ready order; the 120th costs one. Supply Chain Orchestrator's own
+Scenario Analysis runs Contrast's rule on each delivery alone, in a snapshot of its own, and stores the same 9 orders
+short for the late 440 packs.
 
 <figure>
   <Shot src="/images/contrast/two-shipments.webp" alt="Two shipments of candy canes, each received alone, for the 3 orders due today that are short: the 117 packs expected today would make 56 more orders ready and no ready order would become short, while the 440 packs that are 2 days late would make 104 more ready and 9 ready orders would become short of gingerbread cookies." width="2200" height="1248" />
@@ -68,17 +71,18 @@ shape, so I wanted the board to show that cost beside the orders a fix makes rea
 
 ## What it does
 
-- **See the shortage** compares both deliveries before either is recorded: the orders made ready, and the ready orders
-  left short.
-- **Compare 119 and 120 packs** shows where the late delivery starts to cost a ready order.
+- **Compare 119 and 120 packs**: 120 packs cost one ready order; 122 and 123 cost none; every count from 124 costs some.
+- **Try both deliveries in Supply Chain Orchestrator** runs the product's Scenario Analysis: the same 9 orders left short.
+- On your own start, **Decide** completes the product's Workflow task, and **Show the product's record** shows the shortage's issue and its analysis.
+- **In Supply Chain Orchestrator now** reads the product's KPIs, issues, tasks and lots live and marks what agrees with this page.
+- **See the shortage** compares both deliveries before either is recorded: orders made ready, and ready orders left short.
+- **Why this order?**, under the 9, opens one of them: ready now, short with all 440 received.
+- **All 9**, beside **Why this order?**, lists them by store and ship date and says when the cost bites.
 - **Why not?** shows each ingredient at an order's turn in the queue, and what moving it to the front would cost.
-- **Try both deliveries in Supply Chain Orchestrator** runs the product's own Scenario Analysis, each delivery in a
-  snapshot of its own; it finds the same 9 orders left short.
+- **See what this changes** tries a receipt before it is recorded; on your own start the receipt becomes the product's lot.
 - **See Monday** shows what waiting a working day costs, with nothing received and nothing recorded.
-- **Decide**, on your own start, completes the product's Workflow task, and a release reserves stock on its lots, once
-  and only after its own approval.
-- **The four contest tasks** each have a row on the board: late deliveries by supplier, the next lot to use, humidity
-  alerts and a dashboard.
+- **Take the tour** walks the route on the page; you make every press that writes.
+- No sign-in on the demo: a practice workspace of your own, and every page of the route fits a phone.
 
 ## How it uses Supply Chain Orchestrator
 
@@ -96,8 +100,10 @@ queue order, and the board is React in the browser.
 
 - **The online demo** needs no sign-in: each visitor gets a practice workspace, and every page of the route fits a phone.
   Press **Take the tour** and it walks the seven steps on the page; nothing you press reaches a real warehouse.
+- **The film** (4:15) walks the board on the contest's Friday: [watch it on YouTube](https://youtu.be/N21g0hR8QCM).
 - **To run it yourself**, clone the repository and start it with `docker compose up -d --wait`; it installs into an
-  existing Supply Chain Orchestrator instance with IPM too.
+  existing Supply Chain Orchestrator instance with IPM too. It is tested on Linux, on Windows 11 with Docker Desktop and on arm64 Linux under
+  emulation, not yet on Apple hardware.
 - **Two articles** on the Developer Community go deeper:
   [the round trip through issues, analysis and workflow tasks in the product](https://community.intersystems.com/post/issues-analysis-and-workflow-tasks-supply-chain-orchestrator-round-trip-and-traps-it)
   and [the 120th pack, where a late delivery starts to cost the orders already ready](https://community.intersystems.com/post/120th-pack-where-late-delivery-starts-cost-orders-already-ready).
