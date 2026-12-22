@@ -20,14 +20,17 @@ import Shot from '../../components/Shot.astro';
 
 <div class="lead-box">
 
-**Contrast answers the question a warehouse morning starts with: which orders can we pack today, and will a delivery stop
-us packing others? It is my entry to InterSystems' Holiday Rush contest, built on Supply Chain Orchestrator for Sam, the
-warehouse manager of a holiday gift basket distributor.**
+**Chasing a late delivery looks like the answer. It can quietly take stock from orders that are fine now. Contrast, a
+board on InterSystems Supply Chain Orchestrator for Sam, the warehouse manager of a holiday gift basket distributor, shows
+where that starts. It is my entry to InterSystems' Holiday Rush contest.**
+
+Sam's morning in three steps: release the 94 orders that are ready; ask the dock about today's 117 packs; see what the
+late 440 would change before recording anything.
 
 </div>
 
 <dl class="facts">
-  <div><dt>Release</dt><dd>0.2.0, open source (MIT)</dd></div>
+  <div><dt>Release</dt><dd>1.0.0, open source (MIT)</dd></div>
   <div><dt>Contest</dt><dd>Entered in InterSystems Programming Contest 50; voting runs from 21 to 27 December 2026</dd></div>
   <div><dt>Runs on</dt><dd>A package in the same IRIS instance as Supply Chain Orchestrator; no class of the product is changed</dd></div>
   <div><dt>Ranks options</dt><dd>By rules, with no language model unless you add your own key</dd></div>
@@ -40,15 +43,23 @@ warehouse manager of a holiday gift basket distributor.**
 
 ## The problem
 
-On the contest's data for Friday 11 December, 94 of the 97 orders due now are ready to pack and 3 are short of candy
-canes. Two deliveries of candy canes could fix that. The obvious one is the late shipment of 440 packs: received, it
-makes 104 more orders ready. But it also leaves 9 orders that are ready on today's shelf short of gingerbread cookies,
-because orders earlier in the queue, made ready by the candy canes, take the cookies first.
+On the contest's data for Friday 11 December, 94 of the 97 orders due now are ready to pack, and Sam can release them
+without waiting for either delivery. The other 3 are short of candy canes, and either delivery of candy canes would clear
+them. The obvious one is the late shipment of 440 packs: received, it makes 104 more orders ready. But it also leaves 9
+orders that are ready on today's shelf (15 baskets) short of gingerbread cookies, because orders earlier in the queue,
+made ready by the candy canes, take the cookies first.
 
-The 117 packs expected today make 56 orders ready, the 3 due now among them, and leave no ready order short. Counted one
-pack at a time, the first 119 of the late 440 cost no ready order; the 120th costs one. Supply Chain Orchestrator's own
-Scenario Analysis runs Contrast's rule on each delivery alone, in a snapshot of its own, and stores the same 9 orders
-short for the late 440 packs.
+The 117 packs expected today make 56 more orders ready, among them all 48 short orders due in the next 7 days (103
+baskets), Monday's included, and every ready order stays ready. Counted one pack at a time, the first 119 of the late
+440 cost no ready order; the 120th costs one.
+
+The 9 ship from Thursday 24 to Sunday 27 December, and more gingerbread cookies are expected before then. Contrast counts
+a delivery as stock once it is received, not before, so Sam sees the cost while there is time to act.
+
+Supply Chain Orchestrator's own Scenario Analysis tries each delivery in a snapshot of its own, runs Contrast's
+allocation rule there and stores the same 9 orders as short. The rule is Contrast's; the snapshots, the run and its
+stored figures are Supply Chain Orchestrator's. The rule is also held to a second, separately written implementation on
+every open order.
 
 <figure>
   <Shot src="/images/contrast/two-shipments.webp" alt="Two shipments of candy canes, each received alone, for the 3 orders due today that are short: the 117 packs expected today would make 56 more orders ready and no ready order would become short, while the 440 packs that are 2 days late would make 104 more ready and 9 ready orders would become short of gingerbread cookies." width="2200" height="1248" />
@@ -69,26 +80,21 @@ shape, so I wanted the board to show that cost beside the orders a fix makes rea
 
 </details>
 
-## What it does
+## What else can Sam check?
 
-- **Compare 119 and 120 packs**: 120 packs cost one ready order; 122 and 123 cost none; every count from 124 costs some.
-- **Try both deliveries in Supply Chain Orchestrator** runs the product's Scenario Analysis: the same 9 orders left short.
-- On your own start, **Decide** completes the product's Workflow task, and **Show the product's record** shows the shortage's issue and its analysis.
-- **In Supply Chain Orchestrator now** reads the product's KPIs, issues, tasks and lots live and marks what agrees with this page.
-- **See the shortage** compares both deliveries before either is recorded: orders made ready, and ready orders left short.
-- **Why this order?**, under the 9, opens one of them: ready now, short with all 440 received.
-- **All 9**, beside **Why this order?**, lists them by store and ship date and says when the cost bites.
-- **Why not?** shows each ingredient at an order's turn in the queue, and what moving it to the front would cost.
-- **See what this changes** tries a receipt before it is recorded; on your own start the receipt becomes the product's lot.
-- **See Monday** shows what waiting a working day costs, with nothing received and nothing recorded.
-- **Take the tour** walks the route on the page; you make every press that writes.
-- No sign-in on the demo: a practice workspace of your own, and every page of the route fits a phone.
+- **What if today's 117 packs don't arrive?** 8 packs of the late delivery free all 3 orders due now, and up to 119 packs no ready order becomes short.
+- **What if both deliveries arrive?** The same 9 orders become short. Today's 117 free the 3 orders due now without waiting for the late delivery; they do not protect the 9.
+- **Does each extra pack leave more orders short?** No. At 122 and 123 packs, no ready orders become short. At every count from 124, some do. ([why](https://community.intersystems.com/post/120th-pack-where-late-delivery-starts-cost-orders-already-ready))
+- **What if this order went first?** **Why not?** shows what's available at its turn and what moving it to the front would cost.
+- **What would a receipt change?** **See what this changes** previews it. On your own installation, recording it creates the lot in Supply Chain Orchestrator.
+- **What if we wait?** **See Monday** shows the cost of one working day with nothing received or recorded.
+- **Does Supply Chain Orchestrator agree?** **In Supply Chain Orchestrator now** compares the board with Supply Chain Orchestrator's live KPIs, issues, tasks and lots. On your own installation, **Show the product's record** opens the shortage's issue and analysis.
 
 ## How it uses Supply Chain Orchestrator
 
 Contrast uses the product's Issue Management, analysis framework, Workflow, Business KPIs, Analytics Cube and data model.
 It adds two custom fields, its KPI definitions and its own items to the product's production; it reads the product's
-tables by SQL, and only its own product classes call the product's REST API. The allocation runs in Embedded Python, in
+tables by SQL, and its own product classes are the ones that call the product's REST API. The allocation runs in Embedded Python, in
 queue order, and the board is React in the browser.
 
 <figure>
@@ -112,5 +118,5 @@ queue order, and the board is React in the browser.
 
 Ready means an order can take every ingredient it needs, at its turn in the queue, from lots that may still ship; it is
 not a capacity or delivery promise. The board plans the supplied Friday snapshot whatever today's date is, a shipment
-counts as stock only once it is received, and Contrast releases whole orders only.
+counts as stock once it is received, and Contrast releases whole orders, not parts of them.
 [Every limit](https://github.com/MxSalata/contrast#limits) is in the repository.
