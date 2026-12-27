@@ -33,7 +33,8 @@
   apply(stored());
   document.addEventListener('DOMContentLoaded', function () {
     apply(stored());
-    // The wide screens' "UI Themes" menu closes after a pick, on Escape, and on a click anywhere else.
+    // The wide screens' "UI Themes" menu closes after a pick, on Escape, and on a click anywhere else. After a pick or
+    // Escape the focus goes back to its button, so the keyboard keeps its place.
     function closeMenus(except) {
       var open = document.querySelectorAll('details.theme-menu[open]');
       for (var i = 0; i < open.length; i++) if (open[i] !== except) open[i].removeAttribute('open');
@@ -50,6 +51,8 @@
       var button = event.target.closest && event.target.closest('.themes button');
       if (!button) return;
       closeMenus(null);
+      var menu = button.closest('details.theme-menu');
+      if (menu) menu.querySelector('summary').focus();
       var value = button.getAttribute('data-value');
       try {
         localStorage.setItem(KEY, value);
