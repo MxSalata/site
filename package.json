@@ -12,11 +12,11 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.2",
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.4"
+    "@astrojs/mdx": "^8.2.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "wrangler": "4.156.0"
+    "wrangler": "4.176.0"
   }
 }

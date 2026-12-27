@@ -25,7 +25,8 @@ import { SITE } from '../lib/site';
         No trackers, no analytics and no cookies. When a page first loads, everything comes from this site: no fonts,
         scripts or images from elsewhere. The site's small scripts are the theme switch, which remembers your choice on your own device, and
         "Book a meeting", which opens the Cal.com calendar in a window over the page. Cal.com loads only when you ask to
-        book, and runs in its own frame under its own privacy policy. The Knowledge page adds one more, its filter.
+        book, and runs in its own frame under its own privacy policy. The Knowledge page adds one more, its search and
+        filter, and the Games page another, its tabs.
       </p>
       </section>
       <section class="sect">
@@ -43,13 +44,12 @@ import { SITE } from '../lib/site';
         injected script or a borrowed image could do. Pages are served only over HTTPS.
       </p>
       <p>
-        Nothing private lives in the site. Its source is public, so the members' area for friends is a separate,
-        private service behind Cloudflare Access: a friend signs in with a one-time code sent to their email, and only
-        the addresses on the friends' list can sign in. Photos are stripped of their hidden details, such as where they were taken, before they're published.
+        Nothing private lives in the site. Its source is public, so the Games page says what friends should ask me for,
+        and never gives a server's address, a password or an invite. Photos are stripped of their hidden details, such as where they were taken, before they're published.
       </p>
       <p>
-        The home network accepts no inbound connections from the internet. What friends need, and the public Shutter
-        demo, are reached through connections that start from home.
+        The home network accepts no inbound connections from the internet. What friends need, and <a
+        href="/projects/contrast/">Contrast</a>'s online demo, are reached through connections that start from home.
       </p>
       </section>
     </div>
