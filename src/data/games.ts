@@ -1,13 +1,13 @@
 // The game servers on the Games page (/games/), in tab order. A change of status or access is a one-line edit here.
-// The site is static and can't see House, so each status is set by hand. Never put an address, port, password, token,
+// The site is static and can't see House, so a status says how a game is offered, never that its server is up at the
+// moment: a server that starts when people want to play is "On request", running or not. Never put an address, port, password, token,
 // invite link or a player's name here: the join text says what to ask Mikolaj for, not the details.
 
-export type Status = 'playing' | 'request' | 'off';
+export type Status = 'request' | 'off';
 export type Access = 'invite' | 'password' | 'open';
 
 // What each status is called on the page. A coloured dot sits beside the words, never instead of them.
 export const STATUS: Record<Status, string> = {
-  playing: 'Server running',
   request: 'On request',
   off: 'Not running',
 };
@@ -43,9 +43,9 @@ export const GAMES: Game[] = [
     id: 'dst',
     name: 'Don’t Starve Together',
     short: 'DST',
-    status: 'playing',
+    status: 'request',
     access: 'password',
-    description: 'A survival world with caves and mods.',
+    description: 'A survival world with caves and mods. The server starts when people want to play.',
     join: 'Ask Mikolaj for the server’s name and password, then find it in the game’s server list.',
   },
   {
