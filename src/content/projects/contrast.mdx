@@ -7,6 +7,7 @@ date: 2026-12-20
 tags: [InterSystems Supply Chain Orchestrator, InterSystems IRIS, Embedded Python, React, IRIS Interoperability]
 featured: true
 cover: { src: /images/contrast/board.webp, alt: "Contrast's board on the contest's Friday: 94 of 97 orders due now are ready to pack and 3 are short, with the advice to ask the dock about today's 117 packs of candy canes", themed: true }
+award: 7th of 75 in Experts
 contest: { name: 'InterSystems Programming Contest: Holiday Rush Supply Chain', href: 'https://openexchange.intersystems.com/contest/50' }
 links:
   - { label: Try the online demo, href: 'https://contrast.mxsalata.com/contrast/' }
@@ -14,6 +15,7 @@ links:
   - { label: Source on GitHub, href: 'https://github.com/MxSalata/contrast' }
   - { label: Open Exchange, href: 'https://openexchange.intersystems.com/package/contrast' }
   - { label: For judges, the route, href: 'https://github.com/MxSalata/contrast/blob/main/docs/JUDGES.md' }
+  - { label: Contest results, href: 'https://community.intersystems.com/post/winners-intersystems-programming-contest-holiday-rush-supply-chain' }
 ---
 
 import Shot from '../../components/Shot.astro';
@@ -22,7 +24,7 @@ import Shot from '../../components/Shot.astro';
 
 **Chasing a late delivery looks like the answer. It can quietly take stock from orders that are fine now. Contrast, a
 board on InterSystems Supply Chain Orchestrator for Sam, the warehouse manager of a holiday gift basket distributor, shows
-where that starts. It is my entry to InterSystems' Holiday Rush contest.**
+where that starts. It was my entry to InterSystems' Holiday Rush contest.**
 
 Sam's morning in three steps: release the 94 orders that are ready; ask the dock about today's 117 packs; see what the
 late 440 would change before recording anything.
@@ -31,7 +33,7 @@ late 440 would change before recording anything.
 
 <dl class="facts">
   <div><dt>Release</dt><dd>1.0.0, open source (MIT)</dd></div>
-  <div><dt>Contest</dt><dd>Entered in InterSystems Programming Contest 50, with voting from 21 to 27 December 2026</dd></div>
+  <div><dt>Contest result</dt><dd>7th of 75 in the Experts nomination of InterSystems Programming Contest 50</dd></div>
   <div><dt>Runs on</dt><dd>A package in the same IRIS instance as Supply Chain Orchestrator; no class of the product is changed</dd></div>
   <div><dt>Ranks options</dt><dd>By rules, with no language model unless you add your own key</dd></div>
 </dl>
@@ -88,7 +90,7 @@ shape, so I wanted the board to show that cost beside the orders a fix makes rea
 - **What if this order went first?** **Why not?** shows what's available at its turn and what moving it to the front would cost.
 - **What would a receipt change?** **See what this changes** previews it. On your own installation, recording it creates the lot in Supply Chain Orchestrator.
 - **What if we wait?** **See Monday** shows the cost of one working day with nothing received or recorded.
-- **Does Supply Chain Orchestrator agree?** **In Supply Chain Orchestrator now** compares the board with Supply Chain Orchestrator's live KPIs, issues, tasks and lots. On your own installation, **Show the product's record** opens the shortage's issue and analysis.
+- **Does Supply Chain Orchestrator agree?** **In Supply Chain Orchestrator now** compares the board with Supply Chain Orchestrator's live KPIs, issues, tasks and lots (on the online demo it is named **In Supply Chain Orchestrator, replayed**). On your own installation, **Show the product's record** opens the shortage's issue and analysis.
 
 ## How it uses Supply Chain Orchestrator
 
@@ -104,8 +106,9 @@ queue order, and the board is React in the browser.
 
 ## Try it
 
-- **The online demo** needs no sign-in: each visitor gets a practice workspace, and every page of the route fits a phone.
-  Press **Take the tour** and it walks the seven steps on the page; nothing you press reaches a real warehouse.
+- **The online demo** needs no sign-in and fits a phone. Since 28 December 2026 it is a copy of Contrast that runs in your
+  browser on recorded answers: nothing you press is sent anywhere, and what it shows of Supply Chain Orchestrator is a
+  replay, marked as one. Press **Take the tour** to be shown around.
 - **The film** (4:15) walks the board on the contest's Friday: [watch it on YouTube](https://youtu.be/N21g0hR8QCM).
 - **To run it yourself**, clone the repository and start it with `docker compose up -d --wait`; it installs into an
   existing Supply Chain Orchestrator instance with IPM too. It is tested on Linux, on Windows 11 with Docker Desktop and on arm64 Linux under
