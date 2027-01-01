@@ -6,7 +6,7 @@ tags: [InterSystems IRIS for Health, InterSystems AI Hub, HL7 v2, IRIS Interoper
 featured: true
 seoTitle: 'Shutter: HL7 recovery workflow with AI agents'
 ogImage: /images/shutter/og.png
-cover: { src: /images/shutter/s8-visual-trace.webp, tile: /images/shutter/case-tile.webp, themed: true, alt: "A case in Shutter's online demo: every stage from evidence to verification, and the outcome, nothing resent because the patient had already moved on" }
+cover: { src: /images/shutter/s8-visual-trace.webp, tile: /images/shutter/case-tile.webp, themed: true, alt: "A case in Shutter: every stage from evidence to verification, and the outcome, nothing resent because the patient had already moved on" }
 award: 7th of 44 in Experts
 links:
   - { label: Try the trial, href: 'https://shutter.mxsalata.com/' }
@@ -29,7 +29,7 @@ can do their projects instead of firefighting failures every day.**
 </div>
 
 <dl class="facts">
-  <div><dt>Release</dt><dd>1.5.2, open source (MIT)</dd></div>
+  <div><dt>Release</dt><dd>1.6.1, open source (MIT)</dd></div>
   <div><dt>Contest result</dt><dd>7th of 44 in the Experts nomination</dd></div>
   <div><dt>Runs on</dt><dd>IRIS for Health with Interoperability: 2026.3 with AI Hub for the agents, or 2026.2 for the core alone</dd></div>
   <div><dt>Writes</dt><dd>Only after a deterministic gate of twelve checks, and verified at the receiver</dd></div>
@@ -147,6 +147,20 @@ Both agent modes ship. In the release 1.4.3 rerun the board equalled a single in
 so its measured advantage is not better decisions than one agent: it supplies separate review perspectives, kept
 dissent and reasoning a person can review. The single investigator is the economical choice.
 
+## New in 1.6
+
+These bring together failures that nobody sees. Each stays off until the site's profile turns it on.
+
+- **Answers that never came.** Some receivers take a message at once and their application answers later. Given a limit,
+  Shutter says when an answer is late, and who to call.
+- **Refusals with one cause, in one group.** Forty refusals for one missing test code become one group, with the codes,
+  since when, and who to call.
+- **Failures with no case.** Shutter compares what failed in the engine with its own cases, and lists what has none.
+- **Notices to the site's own alerts,** with case ids, counts and times, and never a patient's identifier.
+
+Release 1.6.1 also mends a fault in outage recovery: at a very busy receiver, an approved resend could send an order that
+a later message had overtaken. Such a message is now held for a person.
+
 ## New in 1.5
 
 - **A trust's own scenarios.** A site can add entries of its own (a ward, a receiver, a sending system) that send a
@@ -172,14 +186,12 @@ cancellation on the same order, and after one approval resends the rest through 
 
 ## Try it
 
-- **The trial** runs in your browser with nothing to install and no sign-in. It plays recorded agent runs, so it shows
+- **The trial** runs in your browser with nothing to install: choose **Approver** on its first page, with no password. It plays recorded agent runs, so it shows
   the workflow and the gate rather than new model calls. S2, S3 and S8 on its Scenarios page are a good start.
-- **The online demo** is a fictional hospital on real IRIS for Health with AI Hub, whose feeds fail on their own, so new
-  cases keep arriving. It is available on request.
-- **The walkthrough** (13 minutes) is recorded live on the online demo and narrated by me, from an escalated case to an
-  approved resend; [the two-minute video](https://youtu.be/ZBnAqKTfdvM) is the short version.
+- **The walkthrough** (13 minutes) is narrated by me. Most of it runs live on real IRIS, on a demo that was online then
+  (release 1.4.4), from an escalated case to an approved resend; [the two-minute video](https://youtu.be/ZBnAqKTfdvM) is the short version.
 
-To run it yourself, the source on GitHub starts with `docker compose up`, and the package installs on an AI Hub image
+To run the demo hospital yourself, the source on GitHub starts with `docker compose up` and needs no key, and the package installs on an AI Hub image
 with `zpm "install iris-shutter"`. Three articles on the Developer Community cover
 [building on AI Hub](https://community.intersystems.com/post/building-shutter-iris-ai-hub-what-worked-what-was-hard-and-what-it-cost),
 [testing the recovery gate](https://community.intersystems.com/post/what-failed-when-i-tested-my-hl7-recovery-gate) and
